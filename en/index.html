@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Bruma · Private AI that runs on your phone</title>
+<meta name="description" content="Bruma is an Android app for building AI assistants that run offline on your own phone, with no account and no ads.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://pma1999.github.io/bruma-web/">
+<link rel="alternate" hreflang="en" href="https://pma1999.github.io/bruma-web/en/">
+<style>
+:root{
+  --ink:#183733;--ink-soft:#3d5d58;--paper:#f9faf7;--line:#d5e3dc;
+  --deep:#104b47;--teal:#24766c;--sage:#87c9b0;--mist:#dbf2dd;--sun:#ffcf84;
+  --accent:var(--teal);--on-accent:#ffffff;
+  --display:Georgia,"Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --s1:.5rem;--s2:1rem;--s3:1.5rem;--s4:2.5rem;--s5:4rem;--s6:6rem;
+  --r1:999px;--measure:34rem;
+}
+@media (prefers-color-scheme:dark){
+  :root{--ink:#dbf2dd;--ink-soft:#a9c9bd;--paper:#0d2422;--line:#24443f;--accent:#87c9b0;--on-accent:#0d2422}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+
+.hero{position:relative;min-height:100svh;display:grid;align-items:start;overflow:hidden;background:linear-gradient(180deg,#0b3532 0%,var(--deep) 48%,#2f7f72 100%);color:var(--paper)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:relative;z-index:1;padding:clamp(3rem,12vh,8rem) 7vw var(--s6);max-width:calc(var(--measure) + 14vw)}
+.brand{font:400 clamp(3.5rem,11vw,7.5rem)/.95 var(--display);letter-spacing:-.02em;margin:0 0 var(--s2)}
+.hero h1{font:400 clamp(1.4rem,3.2vw,2rem)/1.25 var(--display);margin:0 0 var(--s2);max-width:22ch}
+.hero p{margin:0 0 var(--s4);max-width:var(--measure);color:#dbf2dd}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s3);border-radius:var(--r1);font-weight:600;text-decoration:none;transition:transform .2s ease,background-color .2s ease}
+.btn.primary{background:var(--sun);color:#183733}
+.btn.primary:hover{background:#ffe0ad;transform:translateY(-2px)}
+.btn.quiet{color:var(--paper);text-decoration:underline;text-underline-offset:4px;padding:0 var(--s1)}
+.btn.quiet:hover{color:var(--sun)}
+.lang{position:absolute;top:var(--s3);right:7vw;z-index:2;display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s1);color:var(--paper);font-weight:600;text-underline-offset:4px}
+.lang:hover{color:var(--sun)}
+
+section{padding:var(--s6) 7vw;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.wrap{max-width:62rem;margin:0 auto}
+h2{font:400 clamp(1.8rem,4vw,2.6rem)/1.15 var(--display);margin:0 0 var(--s3);max-width:20ch}
+.lead{max-width:var(--measure);color:var(--ink-soft);margin:0 0 var(--s4)}
+.points{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:var(--s4) var(--s5)}
+.points li{border-top:2px solid var(--accent);padding-top:var(--s2)}
+.points strong{display:block;font:400 1.3rem/1.3 var(--display);margin-bottom:var(--s1)}
+.points span{color:var(--ink-soft)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:var(--s2) var(--s5);margin:0}
+.facts div{padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:600}
+.facts dd{margin:0;color:var(--ink-soft)}
+.join .btn.primary{margin-top:var(--s1)}
+footer{padding:var(--s4) 7vw;border-top:1px solid var(--line);color:var(--ink-soft);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);justify-content:space-between}
+footer a{display:inline-block;padding:var(--s1) 0}
+
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.rise.d1{animation-delay:.12s}.rise.d2{animation-delay:.24s}.rise.d3{animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.drift-a{animation:drift 26s ease-in-out infinite alternate}
+.drift-b{animation:drift 34s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+.sunglow{animation:glow 6s ease-in-out infinite alternate;transform-origin:center}
+@keyframes glow{from{opacity:.55}to{opacity:.9}}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise,.drift-a,.drift-b,.sunglow{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn{transition:none}.btn.primary:hover{transform:none}
+}
+@media (max-width:40rem){
+  .hero .copy{padding-top:var(--s5)}
+  section{padding:var(--s5) 6vw}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><radialGradient id="halo"><stop offset="0" stop-color="#ffcf84" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf84" stop-opacity="0"/></radialGradient></defs>
+    <circle class="sunglow" cx="1080" cy="470" r="260" fill="url(#halo)"/>
+    <circle cx="1080" cy="470" r="84" fill="#ffcf84"/>
+    <g class="drift-b"><path fill="#87c9b0" opacity=".85" d="M-100 790Q360 690 760 690T1540 640V900H-100Z"/></g>
+    <g class="drift-a"><path fill="#dbf2dd" opacity=".9" d="M-100 820Q320 860 760 740T1540 750V900H-100Z"/></g>
+    <path fill="#24766c" d="M-100 800Q340 740 740 800T1540 780V900H-100Z"/>
+    <path fill="#104b47" d="M-100 860Q400 820 800 860T1540 850V900H-100Z"/>
+  </svg>
+  <a class="lang" href="../" hreflang="es" lang="es">Español</a>
+  <div class="copy">
+    <p class="brand rise">Bruma</p>
+    <h1 class="rise d1">Your AI assistant, inside your phone.</h1>
+    <p class="rise d2">Create assistants for writing, studying or coding. Once the model is downloaded, they chat with you offline, with no account and no ads.</p>
+    <div class="actions rise d3">
+      <a class="btn primary" href="https://groups.google.com/g/bruma-testers">I want to try it</a>
+      <a class="btn quiet" href="#how">How it works</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="how">
+    <div class="wrap reveal">
+      <h2>What you write stays with you.</h2>
+      <p class="lead">The Gemma model runs on the phone itself. Your chats, notes and documents are stored encrypted on the device, and nobody else can read them, not even us, except what you choose to send in a report.</p>
+      <ul class="points">
+        <li><strong>Assistants made for you</strong><span>Each one with its own instructions, memory and reference documents.</span></li>
+        <li><strong>Offline</strong><span>Once the model is downloaded, you can chat in airplane mode.</span></li>
+        <li><strong>Your documents</strong><span>Ask about PDFs and texts, and check which passages each answer used.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <h2>Internet, only when you ask for it.</h2>
+      <p class="lead">Searching the web, reading a page or using MCP servers are options you turn on for each assistant. Nothing leaves the phone without an action from you.</p>
+      <dl class="facts">
+        <div><dt>Requirements</dt><dd>Android 13 or later, an ARM64 processor and room for the model (2.6 GB for E2B, 3.7 GB for E4B).</dd></div>
+        <div><dt>Price</dt><dd>Free. No ads and no in-app purchases.</dd></div>
+        <div><dt>Models</dt><dd>Gemma 4 E2B and E4B, downloaded from Hugging Face.</dd></div>
+        <div><dt>Safety</dt><dd>You can report any inappropriate answer from inside the app.</dd></div>
+        <div><dt>Language</dt><dd>The app is in Spanish for now.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="join">
+    <div class="wrap reveal">
+      <h2>Help us get to Google Play.</h2>
+      <p class="lead">Bruma is in closed testing. Join the testers group with your Google account and you will be able to install it from Google Play as soon as Google approves the test. We need at least twelve people for fourteen days. The app is in Spanish for now, and feedback in English is very welcome.</p>
+      <a class="btn primary" href="https://groups.google.com/g/bruma-testers">Join the testers group</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Bruma · a personal project by Pablo Miguel Argudo</span>
+    <span><a href="privacy.html">Privacy</a> · <a href="mailto:leges.app@gmail.com">leges.app@gmail.com</a> · <a href="../" hreflang="es" lang="es">Español</a></span>
+  </div>
+</footer>
+<script>
+const items=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+  items.forEach(el=>io.observe(el));
+}else items.forEach(el=>el.classList.add('on'));
+</script>
+</body>
+</html>

@@ -7,6 +7,8 @@
 <title>Bruma · IA privada que funciona en tu teléfono</title>
 <meta name="description" content="Bruma es una app Android para crear asistentes de IA que funcionan sin conexión, en tu propio teléfono, sin cuenta ni publicidad.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://pma1999.github.io/bruma-web/">
+<link rel="alternate" hreflang="en" href="https://pma1999.github.io/bruma-web/en/">
 <style>
 :root{
   --ink:#183733;--ink-soft:#3d5d58;--paper:#f9faf7;--line:#d5e3dc;
@@ -37,6 +39,8 @@ a{color:inherit}
 .btn.primary:hover{background:#ffe0ad;transform:translateY(-2px)}
 .btn.quiet{color:var(--paper);text-decoration:underline;text-underline-offset:4px;padding:0 var(--s1)}
 .btn.quiet:hover{color:var(--sun)}
+.lang{position:absolute;top:var(--s3);right:7vw;z-index:2;display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s1);color:var(--paper);font-weight:600;text-underline-offset:4px}
+.lang:hover{color:var(--sun)}
 
 section{padding:var(--s6) 7vw;border-top:1px solid var(--line)}
 section:first-of-type{border-top:0}
@@ -89,6 +93,7 @@ footer a{display:inline-block;padding:var(--s1) 0}
     <path fill="#24766c" d="M-100 800Q340 740 740 800T1540 780V900H-100Z"/>
     <path fill="#104b47" d="M-100 860Q400 820 800 860T1540 850V900H-100Z"/>
   </svg>
+  <a class="lang" href="en/" hreflang="en" lang="en">English</a>
   <div class="copy">
     <p class="brand rise">Bruma</p>
     <h1 class="rise d1">Tu asistente de IA, dentro de tu teléfono.</h1>
@@ -138,7 +143,7 @@ footer a{display:inline-block;padding:var(--s1) 0}
 <footer>
   <div class="wrap">
     <span>Bruma · un proyecto personal de Pablo Miguel Argudo</span>
-    <span><a href="privacy.html">Privacidad</a> · <a href="mailto:leges.app@gmail.com">leges.app@gmail.com</a></span>
+    <span><a href="privacy.html">Privacidad</a> · <a href="mailto:leges.app@gmail.com">leges.app@gmail.com</a> · <a href="en/" hreflang="en" lang="en">English</a></span>
   </div>
 </footer>
 <script>
