@@ -55,7 +55,12 @@ h2{font:400 clamp(1.8rem,4vw,2.6rem)/1.15 var(--display);margin:0 0 var(--s3);ma
 .facts div{padding:var(--s2) 0;border-bottom:1px solid var(--line)}
 .facts dt{font-weight:600}
 .facts dd{margin:0;color:var(--ink-soft)}
-.join .btn.primary{margin-top:var(--s1)}
+.steps{margin:0 0 var(--s4);padding-left:1.4em;max-width:var(--measure);color:var(--ink-soft)}
+.steps li{margin-bottom:var(--s1)}
+.steps li::marker{color:var(--accent);font-weight:600}
+.join .actions{margin-top:var(--s1)}
+.btn.outline{border:2px solid var(--accent);color:var(--ink)}
+.btn.outline:hover{background:var(--line)}
 footer{padding:var(--s4) 7vw;border-top:1px solid var(--line);color:var(--ink-soft);font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);justify-content:space-between}
 footer a{display:inline-block;padding:var(--s1) 0}
@@ -99,7 +104,7 @@ footer a{display:inline-block;padding:var(--s1) 0}
     <h1 class="rise d1">Tu asistente de IA, dentro de tu teléfono.</h1>
     <p class="rise d2">Crea asistentes para escribir, estudiar o programar. Tras descargar el modelo, conversan contigo sin conexión, sin cuenta y sin publicidad.</p>
     <div class="actions rise d3">
-      <a class="btn primary" href="https://groups.google.com/g/bruma-testers">Quiero probarla</a>
+      <a class="btn primary" href="#join">Quiero probarla</a>
       <a class="btn quiet" href="#como">Cómo funciona</a>
     </div>
   </div>
@@ -131,11 +136,18 @@ footer a{display:inline-block;padding:var(--s1) 0}
     </div>
   </section>
 
-  <section class="join">
+  <section class="join" id="join">
     <div class="wrap reveal">
       <h2>Ayúdanos a llegar a Google Play.</h2>
-      <p class="lead">Bruma está en prueba cerrada. Únete al grupo de pruebas con tu cuenta de Google y podrás instalarla desde Google Play en cuanto Google apruebe la prueba. Necesitamos al menos doce personas durante catorce días.</p>
-      <a class="btn primary" href="https://groups.google.com/g/bruma-testers">Unirme al grupo de pruebas</a>
+      <p class="lead">Bruma ya está en prueba cerrada en Google Play. Necesitamos al menos doce personas que la mantengan instalada durante catorce días.</p>
+      <ol class="steps">
+        <li>Únete al grupo de pruebas con tu cuenta de Google.</li>
+        <li>Con esa misma cuenta, acepta la prueba en Google Play e instala Bruma. Si acabas de unirte, el enlace puede tardar unos minutos en funcionar.</li>
+      </ol>
+      <div class="actions">
+        <a class="btn primary" href="https://groups.google.com/g/bruma-testers">1. Unirme al grupo</a>
+        <a class="btn outline" href="https://play.google.com/apps/testing/es.bruma">2. Instalar desde Google Play</a>
+      </div>
     </div>
   </section>
 </main>
